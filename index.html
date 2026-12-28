@@ -146,5 +146,16 @@ let tile=64,ox=W/2-camX,oy=H/2-camY;for(let gy=Math.floor((camY-H/2)/tile)-1;gy<
 let last=0;function loop(ts){let dt=Math.min(2,(ts-last)/16.67||1);last=ts;if(started){let dx=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0)+move.x,dy=(keys.s||keys.arrowdown?1:0)-(keys.w||keys.arrowup?1:0)+move.y;let l=Math.hypot(dx,dy);if(l>.1){dx/=Math.max(1,l);dy/=Math.max(1,l);player.x+=dx*player.spd*dt;player.y+=dy*player.spd*dt;player.dir=Math.atan2(dy,dx)}enemies.forEach(e=>{if(!e.alive)return;let ex=player.x-e.x,ey=player.y-e.y,d=Math.hypot(ex,ey);if(d<190&&d>27){e.x+=ex/d*.55*dt;e.y+=ey/d*.55*dt}else if(d<=27&&e.cd<=0){player.hp-=5;e.cd=65;updateHud();if(player.hp<=0){player.hp=player.max;player.x=0;player.y=0;toast('神识归位。你在山谷入口重整 đạo tâm.')} }if(e.cd>0)e.cd-=dt});
 [attackCd,skillCd,dodgeCd,meditateCd]=[attackCd,skillCd,dodgeCd,meditateCd].map(v=>Math.max(0,v-dt));particles=particles.filter(p=>p.life>0);particles.forEach(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;p.life-=dt})}draw();requestAnimationFrame(loop)}requestAnimationFrame(loop);
 })();
-</script>
+</script> 
+ .currency-panel {
+  position: absolute;
+  top: 75px;
+  right: 12px;
+  padding: 10px;
+  background: rgba(20, 25, 20, .9);
+  border: 1px solid #b99b54;
+  border-radius: 10px;
+  color: #f4dfaa;
+  font-size: 13px;
+}
 </body></html>
