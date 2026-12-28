@@ -32,6 +32,16 @@ button.primary{margin-top:17px;width:100%;padding:13px;background:linear-gradien
 .note{font-size:11px;color:#9fa99d;line-height:1.5;margin-top:12px}
 #help{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);font:10px Arial;color:#d5d2bd99;white-space:nowrap}
 @media(min-width:800px){#bottomleft{width:0;height:0;border:0}#stick{display:none}.controls{right:24px;bottom:24px}.ctrl{border-radius:12px}#quest{top:105px}}
+
+#menu{overflow:auto;background:radial-gradient(ellipse at 50% 37%,#526b56aa 0%,#1b3027aa 35%,#091410f2 78%),linear-gradient(180deg,#1c342d,#0a1511);}
+#menu:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 42%,#08120fe8 100%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 600'%3E%3Cpath fill='%231a2a23' d='M0 390 130 210 210 310 350 115 510 340 650 165 900 390V600H0Z'/%3E%3Cpath fill='%233e5949' opacity='.7' d='m0 430 170-160 120 110 190-210 170 220 120-130 130 170v170H0Z'/%3E%3Cpath fill='%2392a18a' opacity='.22' d='m350 170 130-55-55 85-30-12-45 35Z'/%3E%3Cpath fill='%23d9d2b4' opacity='.14' d='M0 360q180-55 360 0t540 0v80q-240-50-450 0T0 420Z'/%3E%3C/svg%3E") center bottom/cover no-repeat;pointer-events:none}
+#card{position:relative;z-index:1;width:min(420px,100%);padding:24px 24px 20px;background:linear-gradient(160deg,#17251feF,#0b1512f5);border:1px solid #c8ad7066;border-radius:3px;box-shadow:0 20px 70px #000a;}
+.seal{width:42px;height:42px;margin:0 auto 9px;border:1px solid #cbb47b;border-radius:50%;display:grid;place-items:center;color:#d8bd7b;font-size:23px;box-shadow:0 0 22px #cbb47b22}
+.eyebrow{font:9px Arial,sans-serif;letter-spacing:3px;color:#b7b49e}.game-title{font:11px Arial,sans-serif;letter-spacing:5px;color:#d7c28e;margin-top:5px}h1{font-size:29px;letter-spacing:8px;margin:7px 0 0;color:#e1cf9f;text-shadow:0 2px 12px #d7bd7b33}.sub{margin:8px 0 20px;color:#aeb8a9;font-style:italic}
+.tabs{display:flex;border-bottom:1px solid #b99d6255;margin:0 0 14px}.tab{flex:1;background:transparent;border:0;color:#8e9a8f;padding:11px 4px;font:11px Georgia;letter-spacing:2px}.tab.active{color:#e0c98e;border-bottom:2px solid #c6a96d}
+label{color:#c9b987;font-size:11px;letter-spacing:1px;margin:12px 0 6px}input,select{background:#0b1512;border:1px solid #6d795f88;border-radius:2px;padding:13px;color:#eee;font:14px Georgia;outline:none}input:focus,select:focus{border-color:#d1b678;box-shadow:0 0 0 2px #d1b67818}.primary{border-radius:2px!important;background:linear-gradient(100deg,#8c7548,#d1b779,#8c7548)!important;color:#171b14!important;letter-spacing:2px!important;padding:14px!important;box-shadow:0 5px 20px #0005}.ghost{margin-top:10px;width:100%;padding:11px;background:transparent;border:1px solid #9e956b66;color:#c4c1ad;font:11px Georgia;letter-spacing:1px}.auth-message{min-height:18px;margin-top:12px;color:#aeb8a9;font-size:11px;text-align:center}.note{font-size:10px;color:#8d9b8f;line-height:1.55;margin-top:14px}.divider-title{color:#d9c38e;letter-spacing:3px;font-size:12px;margin:10px 0 15px}.talent-box{padding:12px;border:1px solid #9e956b66;color:#d9c58e;background:#0b1512;font-size:12px;line-height:1.5}
+
+#continueGame{display:block}
 </style>
 </head>
 <body>
@@ -50,12 +60,24 @@ button.primary{margin-top:17px;width:100%;padding:13px;background:linear-gradien
  <div id="toast" class="panel"></div><div id="help">WASD / phím mũi tên để di chuyển · Space đánh · Shift lướt · Q thi triển</div>
 </div>
 <div id="menu"><div id="card" class="panel">
- <h1>TIÊN ĐẠO VÔ CỰC</h1><div class="sub">Hành trình vạn dặm, khởi đầu từ một niệm.</div>
- <label>Đạo hiệu</label><input id="name" maxlength="14" value="Vô Danh">
- <label>Diện mạo</label><select id="look"><option value="0">Thanh sam — lữ khách</option><option value="1">Huyền y — hành giả</option><option value="2">Bạch bào — kiếm tu</option></select>
- <label>Thiên phú bẩm sinh (ngẫu nhiên khi nhập thế)</label><div id="talent" style="padding:10px;border:1px solid var(--line);border-radius:7px;color:#d9c58e">Chưa thức tỉnh</div>
- <button class="primary" id="start">BƯỚC VÀO TIÊN ĐỒ</button>
- <div class="note">Bản thử nghiệm offline · Điều khiển cảm ứng và bàn phím. Linh căn và thể chất được tạo ngẫu nhiên trong lần nhập thế này.</div>
+ <div class="seal">☯</div><div class="eyebrow">MỘT NIỆM NHẬP ĐẠO · VẠN KIẾP LUÂN HỒI</div>
+ <h1>天 道 無 極</h1><div class="game-title">TIÊN ĐẠO VÔ CỰC</div><div class="sub">Mây mở non xanh — tiên lộ khai môn.</div>
+ <div id="authView">
+  <div class="tabs"><button class="tab active" id="loginTab">ĐĂNG NHẬP</button><button class="tab" id="registerTab">ĐĂNG KÝ</button></div>
+  <label>Tên tài khoản</label><input id="account" maxlength="24" autocomplete="username" placeholder="Nhập tên tài khoản">
+  <label>Mật khẩu</label><input id="password" type="password" maxlength="40" autocomplete="current-password" placeholder="Nhập mật khẩu">
+  <div id="authMessage" class="auth-message">Đăng nhập để tiếp tục hành trình tu tiên.</div>
+  <button class="primary" id="authSubmit">VÀO TIÊN MÔN</button>
+  <button class="ghost" id="guest">CHƠI THỬ KHÔNG CẦN TÀI KHOẢN</button>
+  <div class="note">Bản hiện tại là giao diện thử nghiệm. Đăng nhập/đăng ký thật cần máy chủ tài khoản; thông tin ở đây chưa được xác thực hay đồng bộ.</div>
+ </div>
+ <div id="characterView" style="display:none">
+  <div class="divider-title">CHỌN ĐẠO THÂN</div>
+  <label>Đạo hiệu</label><input id="name" maxlength="14" value="Vô Danh">
+  <label>Diện mạo</label><select id="look"><option value="0">Thanh sam — lữ khách</option><option value="1">Huyền y — hành giả</option><option value="2">Bạch bào — kiếm tu</option></select>
+  <label>Thiên phú bẩm sinh — ngẫu nhiên</label><div id="talent" class="talent-box">Chưa thức tỉnh</div>
+  <button class="primary" id="start">BƯỚC VÀO TIÊN ĐỒ</button><button class="ghost" id="continueGame">TIẾP TỤC ĐẠO ĐỒ ĐÃ LƯU</button>
+ </div>
  </div></div>
 <script>
 (()=>{
@@ -74,9 +96,20 @@ const talents=[
 function rollTalent(){let r=Math.random()*10000;if(r<.01)return talents[4];if(r<.11)return talents[3];if(r<1.11)return talents[2];if(r<11.11)return talents[1];if(r<111.11)return talents[0];return {name:'Phàm thể',rate:'Phổ thông',desc:'Chưa có dị tượng bẩm sinh.',bonus:1}}
 function terrain(x,y){let n=Math.sin(x*.012)*Math.cos(y*.015)+Math.sin((x+y)*.008)*.4;return n}
 function spawn(){enemies=[];for(let i=0;i<12;i++)enemies.push({x:rnd(-520,520),y:rnd(-420,420),hp:42,max:42,alive:true,cd:0,phase:rnd(0,6)})}
+function saveGame(){if(!started)return;try{localStorage.setItem('tdvc_save_v03',JSON.stringify({player:{x:player.x,y:player.y,hp:player.hp,max:player.max,exp:player.exp,level:player.level,name:player.name,look:player.look},kills,spirit,talent}))}catch(e){}}
+function loadGame(){try{let d=JSON.parse(localStorage.getItem('tdvc_save_v03')||'null');if(!d)return false;Object.assign(player,d.player||{});kills=d.kills||0;spirit=d.spirit||30;talent=d.talent||talent;return true}catch(e){return false}}
+setInterval(saveGame,5000);addEventListener('beforeunload',saveGame);
 function toast(s){let t=document.getElementById('toast');t.textContent=s;t.style.opacity=1;clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.style.opacity=0,1800)}
-function start(){player.name=document.getElementById('name').value.trim()||'Vô Danh';player.look=+document.getElementById('look').value;talent=rollTalent();document.getElementById('talent').innerHTML='<b>'+talent.name+'</b><br><small>'+talent.rate+' — '+talent.desc+'</small>';document.getElementById('menu').style.display='none';started=true;spawn();updateHud();toast('Ngươi đã bước vào Thanh Mộc Cốc. Đạo tâm hãy vững!')}
+function start(){player.name=document.getElementById('name').value.trim()||'Vô Danh';player.look=+document.getElementById('look').value;talent=rollTalent();document.getElementById('talent').innerHTML='<b>'+talent.name+'</b><br><small>'+talent.rate+' — '+talent.desc+'</small>';document.getElementById('menu').style.display='none';started=true;spawn();updateHud();saveGame();toast('Ngươi đã bước vào Thanh Mộc Cốc. Đạo tâm hãy vững!')}
 document.getElementById('start').onclick=start;
+document.getElementById('continueGame').onclick=()=>{if(!loadGame()){toast('Chưa có đạo đồ được lưu trên thiết bị này.');return}document.getElementById('menu').style.display='none';started=true;spawn();updateHud();toast('Đã tiếp tục đạo đồ của ngươi.');};
+let authMode='login';
+const loginTab=document.getElementById('loginTab'),registerTab=document.getElementById('registerTab'),authMessage=document.getElementById('authMessage');
+function setAuthMode(mode){authMode=mode;loginTab.classList.toggle('active',mode==='login');registerTab.classList.toggle('active',mode==='register');document.getElementById('authSubmit').textContent=mode==='login'?'VÀO TIÊN MÔN':'TẠO TÀI KHOẢN';document.getElementById('password').autocomplete=mode==='login'?'current-password':'new-password';authMessage.textContent=mode==='login'?'Đăng nhập để tiếp tục hành trình tu tiên.':'Tạo tài khoản thử nghiệm để xem giao diện.'}
+loginTab.onclick=()=>setAuthMode('login');registerTab.onclick=()=>setAuthMode('register');
+function enterCharacter(){document.getElementById('authView').style.display='none';document.getElementById('characterView').style.display='block'}
+document.getElementById('guest').onclick=enterCharacter;
+document.getElementById('authSubmit').onclick=()=>{let a=document.getElementById('account').value.trim(),p=document.getElementById('password').value;if(!a||!p){authMessage.textContent='Hãy nhập tên tài khoản và mật khẩu.';return}authMessage.textContent='Bản demo chưa kết nối máy chủ tài khoản. Hãy dùng “Chơi thử” để vào game.'};
 function updateHud(){document.getElementById('playerline').textContent=player.name+' · Luyện Khí tầng '+player.level;document.getElementById('hpfill').style.width=(player.hp/player.max*100)+'%';document.getElementById('hptext').textContent='Sinh lực '+Math.ceil(player.hp)+' / '+player.max;document.getElementById('realm').textContent='Đạo hạnh: '+player.exp;document.getElementById('spirit').textContent='Linh thạch: '+spirit;document.getElementById('progress').textContent='Tiến độ: '+kills+' / 3'}
 function addParticle(x,y,col,n=8){for(let i=0;i<n;i++)particles.push({x,y,vx:rnd(-2,2),vy:rnd(-2,2),life:rnd(18,34),col})}
 function hit(e,dmg){e.hp-=dmg;addParticle(e.x,e.y,'#d7b56f',7);if(e.hp<=0){e.alive=false;kills++;let gain=Math.round(12*(talent.name==='Trùng Đồng'?1.2:1));player.exp+=gain;spirit+=2;addParticle(e.x,e.y,'#b7d9a4',18);if(kills===3)toast('Nhiệm vụ hoàn thành! Nhận 30 linh thạch.');if(kills>=3){spirit+=30;document.getElementById('quest').innerHTML='<b>✓ Nhiệm vụ hoàn thành</b><br>Thanh Mộc Cốc tạm yên bình. Hãy tiếp tục khám phá!'}if(player.exp>=60*player.level){player.exp-=60*player.level;player.level++;player.max+=8;player.hp=player.max;toast('Đột phá! Luyện Khí tầng '+player.level)}}updateHud()}
@@ -90,9 +123,13 @@ addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=true;if(e.code==='Space
 addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
 const pad=document.getElementById('bottomleft'),stick=document.getElementById('stick');let pointer=null;
 pad.addEventListener('pointerdown',e=>{pointer=e.pointerId;pad.setPointerCapture(pointer);movePad(e)});pad.addEventListener('pointermove',e=>{if(pointer===e.pointerId)movePad(e)});function movePad(e){let r=pad.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),len=Math.hypot(dx,dy),m=Math.min(38,len);let a=Math.atan2(dy,dx);stick.style.left=(38+Math.cos(a)*m)+'px';stick.style.top=(38+Math.sin(a)*m)+'px';move.x=Math.cos(a)*Math.min(1,len/28);move.y=Math.sin(a)*Math.min(1,len/28)}function resetPad(){pointer=null;move={x:0,y:0};stick.style.left='38px';stick.style.top='38px'}pad.addEventListener('pointerup',resetPad);pad.addEventListener('pointercancel',resetPad);
-function drawTree(x,y,s){ctx.fillStyle='#18251d';ctx.beginPath();ctx.arc(x,y,15*s,0,Math.PI*2);ctx.fill();ctx.fillStyle='#2e4938';ctx.beginPath();ctx.arc(x-5*s,y-5*s,11*s,0,7);ctx.fill();ctx.fillStyle='#3b5841';ctx.beginPath();ctx.arc(x+5*s,y-9*s,9*s,0,7);ctx.fill();ctx.fillStyle='#514637';ctx.fillRect(x-2*s,y+5*s,4*s,10*s)}
+function drawTree(x,y,s){ctx.fillStyle='#111a14';ctx.beginPath();ctx.ellipse(x+2*s,y+10*s,17*s,7*s,0,0,7);ctx.fill();ctx.fillStyle='#514637';ctx.fillRect(x-3*s,y-1*s,6*s,17*s);ctx.fillStyle='#203629';ctx.beginPath();ctx.arc(x,y-7*s,17*s,0,7);ctx.fill();ctx.fillStyle='#34533c';ctx.beginPath();ctx.arc(x-7*s,y-11*s,11*s,0,7);ctx.fill();ctx.fillStyle='#496447';ctx.beginPath();ctx.arc(x+6*s,y-15*s,10*s,0,7);ctx.fill();ctx.fillStyle='#75805a';ctx.globalAlpha=.35;ctx.beginPath();ctx.arc(x-5*s,y-15*s,4*s,0,7);ctx.fill();ctx.globalAlpha=1}
 function draw(){ctx.clearRect(0,0,W,H);let camX=player.x,camY=player.y;ctx.fillStyle='#26372c';ctx.fillRect(0,0,W,H);
 let tile=64,ox=W/2-camX,oy=H/2-camY;for(let gy=Math.floor((camY-H/2)/tile)-1;gy<Math.floor((camY+H/2)/tile)+2;gy++)for(let gx=Math.floor((camX-W/2)/tile)-1;gx<Math.floor((camX+W/2)/tile)+2;gx++){let x=gx*tile+ox,y=gy*tile+oy,n=terrain(gx*tile,gy*tile);ctx.fillStyle=n>.35?'#2c4031':n<-.35?'#29392f':'#304333';ctx.fillRect(x,y,tile-1,tile-1);if((gx*17+gy*31)%11===0)drawTree(x+tile*.5,y+tile*.5,1);if((gx*7-gy*13)%17===0){ctx.fillStyle='#66715b';ctx.fillRect(x+20,y+30,5,3)}}
+ // cỏ bụi, đá rêu và vệt nước tạo chiều sâu
+ for(let i=0;i<95;i++){let wx=((i*173)%1300)-650,wy=((i*257)%1000)-500,x=wx+ox,y=wy+oy;if(x<0||x>W||y<0||y>H)continue;let k=(i%5);if(k===0){ctx.fillStyle='#71805a66';ctx.beginPath();ctx.ellipse(x,y,5,2,((i%7)/7),0,7);ctx.fill()}else if(k===1){ctx.fillStyle='#718078';ctx.globalAlpha=.45;ctx.beginPath();ctx.ellipse(x,y,4,3,.4,0,7);ctx.fill();ctx.globalAlpha=1}else{ctx.strokeStyle='#82916a66';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x-2,y-6);ctx.moveTo(x+2,y);ctx.lineTo(x+4,y-5);ctx.stroke()}}
+ // màn sương mỏng trôi trên thung lũng
+ let mist=ctx.createLinearGradient(0,H*.28,0,H*.78);mist.addColorStop(0,'#b9c8b000');mist.addColorStop(.5,'#b9c8b015');mist.addColorStop(1,'#b9c8b000');ctx.fillStyle=mist;ctx.fillRect(0,H*.25,W,H*.55);
  // path and ancient stones
  ctx.strokeStyle='#756b53';ctx.lineWidth=35;ctx.globalAlpha=.25;ctx.beginPath();ctx.moveTo(ox-900,oy+280);ctx.quadraticCurveTo(ox-250,oy+180,ox+900,oy-260);ctx.stroke();ctx.globalAlpha=1;
  // enemies
