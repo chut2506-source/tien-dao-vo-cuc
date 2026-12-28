@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Tiên Đạo Vô Cực — Bản thử nghiệm</title>
+<style>
+:root{--gold:#d8bd7b;--ink:#17201c;--panel:rgba(15,24,22,.88);--line:rgba(216,189,123,.45)}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#111b19;color:#eee;font-family:Georgia,serif;touch-action:none}
+#game{display:block;width:100vw;height:100dvh;background:#1b2922}
+#hud{position:fixed;inset:0;pointer-events:none}
+.panel{background:var(--panel);border:1px solid var(--line);box-shadow:0 8px 30px #0008;backdrop-filter:blur(5px);border-radius:10px}
+#top{position:absolute;top:10px;left:10px;padding:9px 12px;min-width:190px}
+.brand{font-size:15px;letter-spacing:2px;color:var(--gold);font-weight:bold}
+.small{font-size:11px;color:#c5c8b9;margin-top:3px}
+.bar{height:7px;background:#303a32;border-radius:8px;margin-top:6px;overflow:hidden}.fill{height:100%;width:100%;background:linear-gradient(90deg,#8d4438,#d17a58)}
+#righttop{position:absolute;right:10px;top:10px;padding:9px 12px;text-align:right}
+#quest{position:absolute;left:10px;top:112px;padding:9px 12px;max-width:210px;font-size:12px;line-height:1.5}
+#quest b{color:var(--gold)}
+#bottomleft{position:absolute;left:15px;bottom:18px;width:126px;height:126px;border-radius:50%;background:#d8bd7b13;border:1px solid #d8bd7b55;pointer-events:auto;touch-action:none}
+#stick{position:absolute;width:48px;height:48px;border-radius:50%;background:#d8bd7b55;border:1px solid #e8d39b;left:38px;top:38px}
+.controls{position:absolute;right:14px;bottom:18px;display:grid;grid-template-columns:repeat(2,62px);gap:9px;pointer-events:auto}
+.ctrl{height:58px;border-radius:50%;background:#19241fe8;border:1px solid var(--line);color:#f0dfb2;font-size:11px;font-family:Georgia;box-shadow:0 4px 12px #0008}
+.ctrl strong{display:block;font-size:19px;line-height:20px}
+#toast{position:absolute;top:42%;left:50%;transform:translate(-50%,-50%);padding:12px 18px;color:#f2dfae;text-align:center;opacity:0;transition:opacity .3s;max-width:85%;font-size:14px}
+#menu{position:fixed;inset:0;background:linear-gradient(#0b1412dd,#0b1412f2);display:flex;align-items:center;justify-content:center;padding:18px}
+#card{width:min(440px,100%);padding:22px;text-align:center}
+h1{font-size:25px;letter-spacing:3px;color:var(--gold);margin:4px 0 5px}
+.sub{font-size:12px;color:#c6c5b5;margin-bottom:18px}
+label{display:block;text-align:left;color:#d8c99f;font-size:12px;margin:10px 0 5px}
+input,select{width:100%;padding:11px;background:#101a17;border:1px solid var(--line);border-radius:7px;color:#eee;font:14px Georgia}
+button.primary{margin-top:17px;width:100%;padding:13px;background:linear-gradient(135deg,#94794a,#c5a86c);border:0;border-radius:7px;color:#171a14;font-weight:bold;font: bold 15px Georgia}
+.note{font-size:11px;color:#9fa99d;line-height:1.5;margin-top:12px}
+#help{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);font:10px Arial;color:#d5d2bd99;white-space:nowrap}
+@media(min-width:800px){#bottomleft{width:0;height:0;border:0}#stick{display:none}.controls{right:24px;bottom:24px}.ctrl{border-radius:12px}#quest{top:105px}}
+</style>
+</head>
+<body>
+<canvas id="game"></canvas>
+<div id="hud">
+ <div id="top" class="panel"><div class="brand">TIÊN ĐẠO VÔ CỰC</div><div id="playerline" class="small">Vô danh · Luyện Khí tầng 1</div><div class="bar"><div id="hpfill" class="fill"></div></div><div id="hptext" class="small">Sinh lực 100 / 100</div></div>
+ <div id="righttop" class="panel"><div id="realm" style="color:var(--gold);font-size:13px">Đạo hạnh: 0</div><div id="spirit" class="small">Linh thạch: 30</div></div>
+ <div id="quest" class="panel"><b>初 · Nhiệm vụ nhập môn</b><br>Đánh bại 3 Dã Lang quanh Thanh Mộc Cốc.<br><span id="progress">Tiến độ: 0 / 3</span></div>
+ <div id="bottomleft"><div id="stick"></div></div>
+ <div class="controls">
+  <button class="ctrl" id="attack"><strong>⚔</strong>Đánh</button>
+  <button class="ctrl" id="dodge"><strong>✧</strong>Lướt</button>
+  <button class="ctrl" id="skill"><strong>❖</strong>Thủy thuật</button>
+  <button class="ctrl" id="meditate"><strong>☯</strong>Điều tức</button>
+ </div>
+ <div id="toast" class="panel"></div><div id="help">WASD / phím mũi tên để di chuyển · Space đánh · Shift lướt · Q thi triển</div>
+</div>
+<div id="menu"><div id="card" class="panel">
+ <h1>TIÊN ĐẠO VÔ CỰC</h1><div class="sub">Hành trình vạn dặm, khởi đầu từ một niệm.</div>
+ <label>Đạo hiệu</label><input id="name" maxlength="14" value="Vô Danh">
+ <label>Diện mạo</label><select id="look"><option value="0">Thanh sam — lữ khách</option><option value="1">Huyền y — hành giả</option><option value="2">Bạch bào — kiếm tu</option></select>
+ <label>Thiên phú bẩm sinh (ngẫu nhiên khi nhập thế)</label><div id="talent" style="padding:10px;border:1px solid var(--line);border-radius:7px;color:#d9c58e">Chưa thức tỉnh</div>
+ <button class="primary" id="start">BƯỚC VÀO TIÊN ĐỒ</button>
+ <div class="note">Bản thử nghiệm offline · Điều khiển cảm ứng và bàn phím. Linh căn và thể chất được tạo ngẫu nhiên trong lần nhập thế này.</div>
+ </div></div>
+<script>
+(()=>{
+const c=document.getElementById('game'),ctx=c.getContext('2d');
+let W=0,H=0,dpr=1;function resize(){dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=W*dpr;c.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}addEventListener('resize',resize);resize();
+const rnd=(a,b)=>Math.random()*(b-a)+a, pick=a=>a[Math.floor(Math.random()*a.length)];
+let started=false,player={x:0,y:0,hp:100,max:100,exp:0,level:1,name:'Vô Danh',look:0,spd:2.35,dir:0},enemies=[],particles=[],keys={},kills=0,spirit=30,attackCd=0,skillCd=0,dodgeCd=0,meditateCd=0,move={x:0,y:0};
+let talent={name:'Phàm thể',desc:'Không có dị tượng bẩm sinh.',rate:'Phổ thông'};
+const talents=[
+ {name:'Thiên Sinh Kiếm Cốt',rate:'Hiếm · 1/100',desc:'Kiếm thuật sắc bén, sát thương đánh thường +8%',weight:100,bonus:1.08},
+ {name:'Lôi Linh Đạo Thể',rate:'Cực hiếm · 1/1.000',desc:'Lôi lực hộ thân, kỹ năng mạnh hơn 12%',weight:10,bonus:1.12},
+ {name:'Thái Âm Thánh Thể',rate:'Thánh thể · 1/10.000',desc:'Điều tức nhanh hơn, hồi phục sinh lực tốt hơn',weight:1,bonus:1.15},
+ {name:'Trùng Đồng',rate:'Chí tôn · 1/100.000',desc:'Đạo tâm sáng tỏ, đạo hạnh nhận được +20%',weight:.1,bonus:1.2},
+ {name:'Chí Tôn Cốt',rate:'Truyền thuyết · 1/1.000.000',desc:'Cốt cách nghịch thiên, sức chiến đấu +22%',weight:.01,bonus:1.22}
+];
+function rollTalent(){let r=Math.random()*10000;if(r<.01)return talents[4];if(r<.11)return talents[3];if(r<1.11)return talents[2];if(r<11.11)return talents[1];if(r<111.11)return talents[0];return {name:'Phàm thể',rate:'Phổ thông',desc:'Chưa có dị tượng bẩm sinh.',bonus:1}}
+function terrain(x,y){let n=Math.sin(x*.012)*Math.cos(y*.015)+Math.sin((x+y)*.008)*.4;return n}
+function spawn(){enemies=[];for(let i=0;i<12;i++)enemies.push({x:rnd(-520,520),y:rnd(-420,420),hp:42,max:42,alive:true,cd:0,phase:rnd(0,6)})}
+function toast(s){let t=document.getElementById('toast');t.textContent=s;t.style.opacity=1;clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.style.opacity=0,1800)}
+function start(){player.name=document.getElementById('name').value.trim()||'Vô Danh';player.look=+document.getElementById('look').value;talent=rollTalent();document.getElementById('talent').innerHTML='<b>'+talent.name+'</b><br><small>'+talent.rate+' — '+talent.desc+'</small>';document.getElementById('menu').style.display='none';started=true;spawn();updateHud();toast('Ngươi đã bước vào Thanh Mộc Cốc. Đạo tâm hãy vững!')}
+document.getElementById('start').onclick=start;
+function updateHud(){document.getElementById('playerline').textContent=player.name+' · Luyện Khí tầng '+player.level;document.getElementById('hpfill').style.width=(player.hp/player.max*100)+'%';document.getElementById('hptext').textContent='Sinh lực '+Math.ceil(player.hp)+' / '+player.max;document.getElementById('realm').textContent='Đạo hạnh: '+player.exp;document.getElementById('spirit').textContent='Linh thạch: '+spirit;document.getElementById('progress').textContent='Tiến độ: '+kills+' / 3'}
+function addParticle(x,y,col,n=8){for(let i=0;i<n;i++)particles.push({x,y,vx:rnd(-2,2),vy:rnd(-2,2),life:rnd(18,34),col})}
+function hit(e,dmg){e.hp-=dmg;addParticle(e.x,e.y,'#d7b56f',7);if(e.hp<=0){e.alive=false;kills++;let gain=Math.round(12*(talent.name==='Trùng Đồng'?1.2:1));player.exp+=gain;spirit+=2;addParticle(e.x,e.y,'#b7d9a4',18);if(kills===3)toast('Nhiệm vụ hoàn thành! Nhận 30 linh thạch.');if(kills>=3){spirit+=30;document.getElementById('quest').innerHTML='<b>✓ Nhiệm vụ hoàn thành</b><br>Thanh Mộc Cốc tạm yên bình. Hãy tiếp tục khám phá!'}if(player.exp>=60*player.level){player.exp-=60*player.level;player.level++;player.max+=8;player.hp=player.max;toast('Đột phá! Luyện Khí tầng '+player.level)}}updateHud()}
+function nearest(){let list=enemies.filter(e=>e.alive).sort((a,b)=>Math.hypot(a.x-player.x,a.y-player.y)-Math.hypot(b.x-player.x,b.y-player.y));return list[0]}
+function attack(){if(!started||attackCd>0)return;attackCd=24;let e=nearest();if(e&&Math.hypot(e.x-player.x,e.y-player.y)<65)hit(e,18*(talent.bonus||1));else toast('Đòn đánh chưa chạm mục tiêu.')}
+function skill(){if(!started||skillCd>0)return;if(spirit<5){toast('Không đủ linh thạch!');return}spirit-=5;skillCd=150;let count=0;enemies.filter(e=>e.alive&&Math.hypot(e.x-player.x,e.y-player.y)<145).forEach(e=>{hit(e,26*(talent.bonus||1));count++});addParticle(player.x,player.y,'#8bc9d1',32);toast(count?'Thủy Ba Quyết — trúng '+count+' mục tiêu':'Thủy Ba Quyết — linh lực lan ra quanh thân');updateHud()}
+function dodge(){if(!started||dodgeCd>0)return;dodgeCd=75;player.x+=Math.cos(player.dir)*90;player.y+=Math.sin(player.dir)*90;addParticle(player.x,player.y,'#b4d5c5',15)}
+function meditate(){if(!started||meditateCd>0)return;meditateCd=210;player.hp=Math.min(player.max,player.hp+22);spirit+=3;addParticle(player.x,player.y,'#a9cbb2',18);toast('Điều tức vận công: hồi phục sinh lực.');updateHud()}
+document.getElementById('attack').onclick=attack;document.getElementById('skill').onclick=skill;document.getElementById('dodge').onclick=dodge;document.getElementById('meditate').onclick=meditate;
+addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=true;if(e.code==='Space'){e.preventDefault();attack()}if(e.key.toLowerCase()==='q')skill();if(e.key==='Shift')dodge();if(e.key.toLowerCase()==='e')meditate()});
+addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
+const pad=document.getElementById('bottomleft'),stick=document.getElementById('stick');let pointer=null;
+pad.addEventListener('pointerdown',e=>{pointer=e.pointerId;pad.setPointerCapture(pointer);movePad(e)});pad.addEventListener('pointermove',e=>{if(pointer===e.pointerId)movePad(e)});function movePad(e){let r=pad.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),len=Math.hypot(dx,dy),m=Math.min(38,len);let a=Math.atan2(dy,dx);stick.style.left=(38+Math.cos(a)*m)+'px';stick.style.top=(38+Math.sin(a)*m)+'px';move.x=Math.cos(a)*Math.min(1,len/28);move.y=Math.sin(a)*Math.min(1,len/28)}function resetPad(){pointer=null;move={x:0,y:0};stick.style.left='38px';stick.style.top='38px'}pad.addEventListener('pointerup',resetPad);pad.addEventListener('pointercancel',resetPad);
+function drawTree(x,y,s){ctx.fillStyle='#18251d';ctx.beginPath();ctx.arc(x,y,15*s,0,Math.PI*2);ctx.fill();ctx.fillStyle='#2e4938';ctx.beginPath();ctx.arc(x-5*s,y-5*s,11*s,0,7);ctx.fill();ctx.fillStyle='#3b5841';ctx.beginPath();ctx.arc(x+5*s,y-9*s,9*s,0,7);ctx.fill();ctx.fillStyle='#514637';ctx.fillRect(x-2*s,y+5*s,4*s,10*s)}
+function draw(){ctx.clearRect(0,0,W,H);let camX=player.x,camY=player.y;ctx.fillStyle='#26372c';ctx.fillRect(0,0,W,H);
+let tile=64,ox=W/2-camX,oy=H/2-camY;for(let gy=Math.floor((camY-H/2)/tile)-1;gy<Math.floor((camY+H/2)/tile)+2;gy++)for(let gx=Math.floor((camX-W/2)/tile)-1;gx<Math.floor((camX+W/2)/tile)+2;gx++){let x=gx*tile+ox,y=gy*tile+oy,n=terrain(gx*tile,gy*tile);ctx.fillStyle=n>.35?'#2c4031':n<-.35?'#29392f':'#304333';ctx.fillRect(x,y,tile-1,tile-1);if((gx*17+gy*31)%11===0)drawTree(x+tile*.5,y+tile*.5,1);if((gx*7-gy*13)%17===0){ctx.fillStyle='#66715b';ctx.fillRect(x+20,y+30,5,3)}}
+ // path and ancient stones
+ ctx.strokeStyle='#756b53';ctx.lineWidth=35;ctx.globalAlpha=.25;ctx.beginPath();ctx.moveTo(ox-900,oy+280);ctx.quadraticCurveTo(ox-250,oy+180,ox+900,oy-260);ctx.stroke();ctx.globalAlpha=1;
+ // enemies
+ enemies.forEach(e=>{if(!e.alive)return;let x=e.x+ox,y=e.y+oy;if(x<-40||x>W+40||y<-40||y>H+40)return;ctx.fillStyle='#111';ctx.beginPath();ctx.ellipse(x,y+9,13,6,0,0,7);ctx.fill();ctx.fillStyle='#82715b';ctx.beginPath();ctx.arc(x,y,11,0,7);ctx.fill();ctx.fillStyle='#b8a17c';ctx.beginPath();ctx.moveTo(x-8,y-6);ctx.lineTo(x-12,y-17);ctx.lineTo(x-2,y-9);ctx.moveTo(x+8,y-6);ctx.lineTo(x+12,y-17);ctx.lineTo(x+2,y-9);ctx.fill();ctx.fillStyle='#d26c55';ctx.fillRect(x-3,y-2,2,2);ctx.fillRect(x+3,y-2,2,2);ctx.fillStyle='#171b17';ctx.fillRect(x-14,y-21,28,3);ctx.fillStyle='#a65c4b';ctx.fillRect(x-14,y-21,28*e.hp/e.max,3)});
+ // player shadow/body
+ let px=W/2,py=H/2;ctx.fillStyle='#1118';ctx.beginPath();ctx.ellipse(px,py+12,15,7,0,0,7);ctx.fill();ctx.fillStyle=player.look===1?'#303b43':player.look===2?'#d2d0c5':'#597a65';ctx.fillRect(px-9,py-8,18,22);ctx.fillStyle='#d1b18b';ctx.beginPath();ctx.arc(px,py-13,8,0,7);ctx.fill();ctx.fillStyle=player.look===2?'#e7e5d8':'#20251f';ctx.fillRect(px-8,py-19,16,5);ctx.strokeStyle='#d7bd7d';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(px+7,py-2);ctx.lineTo(px+17,py-14);ctx.stroke();
+ // particles
+ particles.forEach(p=>{ctx.globalAlpha=Math.max(0,p.life/34);ctx.fillStyle=p.col;ctx.fillRect(p.x+ox,p.y+oy,3,3);ctx.globalAlpha=1});
+ // vignette
+ let g=ctx.createRadialGradient(W/2,H/2,Math.min(W,H)*.2,W/2,H/2,Math.max(W,H)*.72);g.addColorStop(0,'#0000');g.addColorStop(1,'#09110d99');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ // zone name
+ ctx.fillStyle='#e0d2ad99';ctx.font='12px Georgia';ctx.fillText('THANH MỘC CỐC',W/2-48,H-22);
+}
+let last=0;function loop(ts){let dt=Math.min(2,(ts-last)/16.67||1);last=ts;if(started){let dx=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0)+move.x,dy=(keys.s||keys.arrowdown?1:0)-(keys.w||keys.arrowup?1:0)+move.y;let l=Math.hypot(dx,dy);if(l>.1){dx/=Math.max(1,l);dy/=Math.max(1,l);player.x+=dx*player.spd*dt;player.y+=dy*player.spd*dt;player.dir=Math.atan2(dy,dx)}enemies.forEach(e=>{if(!e.alive)return;let ex=player.x-e.x,ey=player.y-e.y,d=Math.hypot(ex,ey);if(d<190&&d>27){e.x+=ex/d*.55*dt;e.y+=ey/d*.55*dt}else if(d<=27&&e.cd<=0){player.hp-=5;e.cd=65;updateHud();if(player.hp<=0){player.hp=player.max;player.x=0;player.y=0;toast('神识归位。你在山谷入口重整 đạo tâm.')} }if(e.cd>0)e.cd-=dt});
+[attackCd,skillCd,dodgeCd,meditateCd]=[attackCd,skillCd,dodgeCd,meditateCd].map(v=>Math.max(0,v-dt));particles=particles.filter(p=>p.life>0);particles.forEach(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;p.life-=dt})}draw();requestAnimationFrame(loop)}requestAnimationFrame(loop);
+})();
+</script>
+</body></html>
